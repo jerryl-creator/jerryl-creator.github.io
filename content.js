@@ -68,6 +68,15 @@ window.SITE = {
   // To pin a specific video, put its YouTube ID instead, e.g. featured: "Ic_kVwK7dEs"
   featured: "latest",
 
+  // "Start here" row under the big video: up to three videos for new visitors.
+  // Change an ID to swap the video; the label is the small text above its title.
+  // To hide the row, make it  startHere: [],
+  startHere: [
+    { youtubeId: "Ic_kVwK7dEs", label: "Most watched" },
+    { youtubeId: "vu9u6Ik5la8", label: "Sim racing" },
+    { youtubeId: "lhwC96CflaA", label: "Quick fix" }
+  ],
+
   // New uploads are added automatically to videos.js (see README).
   // Set to false to only show the videos listed below.
   autoVideos: true,

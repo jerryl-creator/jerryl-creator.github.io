@@ -8,6 +8,7 @@
     else if (matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light";
   } catch (e) {}
   if (root.dataset.theme === "light") document.querySelector('meta[name="theme-color"]').content = "#f7f7f7";
+  if (root.dataset.page === "404") return; // no opening there, so it still plays on the real page
   // Play the opening animation once per visit (until the tab is closed), and never for
   // people who turned off animations.
   var seen = false;

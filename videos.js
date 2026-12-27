@@ -36,7 +36,7 @@ window.AUTO_VIDEOS = [
     "title": "wmmtd.xyz - C1 Outward (TA) - Gameplay",
     "date": "2026-11-30",
     "tags": [
-      "gaming"
+      "racing"
     ],
     "youtubeId": "WYP_66MIwSg",
     "description": "*UPDATE*",
@@ -46,7 +46,7 @@ window.AUTO_VIDEOS = [
     "title": "Crash Team Racing Nitro-Fueled (PC Port) - Multiplayer Player Test",
     "date": "2026-10-19",
     "tags": [
-      "gaming"
+      "racing"
     ],
     "youtubeId": "Adu4sXOWZLo",
     "description": "Childhood game man, still I suck at this.",

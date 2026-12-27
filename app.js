@@ -101,6 +101,15 @@
       <button class="btn" data-i="${videos.indexOf(feat)}">${PLAY.replace('<svg', '<svg width="14" height="14"')} Watch now</button></div>`;
   }
 
+  // "Start here": up to three videos picked in content.js, shown as a strip of manga panels.
+  const starters = (S.startHere || []).map((s) => [s, videos.findIndex((v) => v.youtubeId === s.youtubeId)])
+    .filter(([, i]) => i >= 0 && videos[i] !== feat).slice(0, 3);
+  $("start-here").hidden = !starters.length;
+  $("start-row").innerHTML = starters.map(([s, i]) => {
+    const v = videos[i], id = encodeURIComponent(v.youtubeId);
+    return `<button class="st" data-i="${i}"><span class="st-in"><span class="st-pic"><img src="https://i.ytimg.com/vi_webp/${id}/hqdefault.webp" alt="" loading="lazy" width="480" height="360" data-fallback="https://i.ytimg.com/vi/${id}/mqdefault.jpg"></span><span class="st-text">${s.label ? `<span class="st-label">${esc(s.label)}</span>` : ""}<strong>${esc(v.title)}</strong></span></span></button>`;
+  }).join("");
+
   // Filters: "All" = normal videos, one chip per tag, and "Shorts" for vertical clips.
   const longVideos = videos.filter((v) => !v.short);
   const hasShorts = videos.some((v) => v.short);

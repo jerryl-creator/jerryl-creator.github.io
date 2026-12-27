@@ -23,6 +23,8 @@ TAG_RULES = [
     ("wuthering waves", r"wuthering"),
     ("sim racing", r"iracing|automobilista|\bams2\b|assetto|\bacc\b|forza|\bgt3\b|hotlap|"
                    r"le mans|\blmu\b|\blmdh\b|rfactor|nurburgring|n[uü]rburgring"),
+    # arcade and kart racing
+    ("racing", r"wmmt|wangan|c1 outward|crash team racing|mario kart|need for speed|\bnfs\b|initial d|the crew"),
 ]
 DEFAULT_TAG = "gaming"
 
@@ -89,6 +91,8 @@ def main():
     added = [v for v in fresh if v["youtubeId"] not in by_id]
     for v in fresh:  # refresh titles/dates of known videos too
         by_id[v["youtubeId"]] = v
+    for v in by_id.values():  # tag rules may have changed since a video was added
+        v["tags"] = tags_for(v["title"])
     videos = sorted(by_id.values(), key=lambda v: v["date"], reverse=True)
     OUT.write_text(HEADER + "window.AUTO_VIDEOS = " + json.dumps(videos, indent=2, ensure_ascii=False) + ";\n",
                    encoding="utf-8")

@@ -157,6 +157,19 @@ def main(site):
             f'<div><span class="label">{label}</span><h3>{esc(feat.get("title"))}</h3>{desc}'
             f'<a class="btn" href="{esc(watch_url(feat))}" target="_blank" rel="noopener">Watch on YouTube</a></div></section>', 1)
 
+    # "Start here" row
+    by_id = {v.get("youtubeId"): v for v in videos}
+    starters = [(s, by_id[s.get("youtubeId")]) for s in S.get("startHere") or []
+                if s.get("youtubeId") in by_id and by_id[s.get("youtubeId")] is not feat][:3]
+    if starters:
+        page = page.replace('id="start-here" aria-labelledby="start-title" hidden>', 'id="start-here" aria-labelledby="start-title">', 1)
+        fill('<div class="start-row" id="start-row">', "".join(
+            f'<a class="st" href="{esc(watch_url(v))}" target="_blank" rel="noopener"><span class="st-in"><span class="st-pic">'
+            f'<img src="https://i.ytimg.com/vi_webp/{v["youtubeId"]}/hqdefault.webp" alt="" loading="lazy" width="480" height="360" '
+            f'data-fallback="https://i.ytimg.com/vi/{v["youtubeId"]}/mqdefault.jpg"></span><span class="st-text">'
+            + (f'<span class="st-label">{esc(s.get("label"))}</span>' if s.get("label") else "")
+            + f'<strong>{esc(v.get("title"))}</strong></span></span></a>' for s, v in starters))
+
     # Picture of the small Instagram panel: the first post (pinned ones lead, then newest), same as app.js
     posts = sorted((S.get("instagram") or {}).get("posts") or [], key=lambda p: (bool(p.get("pinned")), str(p.get("date"))), reverse=True)
     panel = '<span class="mp-in" id="mp-insta">'
