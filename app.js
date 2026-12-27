@@ -569,9 +569,12 @@
   dlg.addEventListener("pointerdown", (e) => {
     if (!phone.matches || closing || !e.isPrimary || e.target === dlg && e.clientY < dlg.getBoundingClientRect().top) return;
     if (e.target.closest("button, a, iframe")) return;
-    drag = { y: e.clientY, dy: 0, h: dlg.offsetHeight, lastY: e.clientY, lastT: e.timeStamp, v: 0 };
+    // Grabbed while it's still sliding up? Start from where it is now.
+    const from = new DOMMatrixReadOnly(getComputedStyle(dlg).transform).m42;
+    drag = { y: e.clientY - from, from, dy: from, h: dlg.offsetHeight, lastY: e.clientY, lastT: e.timeStamp, v: 0 };
     dlg.setPointerCapture(e.pointerId);
     dlg.classList.add("dragging");
+    dlg.style.transform = `translateY(${from}px)`;
   });
   dlg.addEventListener("pointermove", (e) => {
     if (!drag) return;
@@ -586,8 +589,9 @@
     if (!drag) return;
     const d = drag; drag = null;
     dlg.classList.remove("dragging");
-    const flick = d.v > .4 && d.dy > 10 && e.timeStamp - d.lastT < 80;
-    if (e.type === "pointerup" && (flick || d.dy > d.h * .3)) close();
+    const moved = d.dy - d.from;
+    const flick = d.v > .4 && moved > 10 && e.timeStamp - d.lastT < 80;
+    if (e.type === "pointerup" && (flick || moved > d.h * .3)) close();
     else dlg.style.transform = ""; // springs back
   };
   dlg.addEventListener("pointerup", endDrag);
