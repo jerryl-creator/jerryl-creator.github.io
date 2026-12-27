@@ -15,8 +15,8 @@ import sys
 import urllib.request
 
 USER = "jerryl-creator"
-WEBSITE_REPO = "noobjerry-site"  # listed under Projects, but its small edits stay out of the changelog
-HIDE_REPOS = set()            # repo names to leave out, e.g. {"old-test"}
+WEBSITE_REPO = "jerryl-creator.github.io"  # listed under Projects, but its small edits stay out of the changelog
+HIDE_REPOS = {"noobjerry-site"}  # repo names to leave out (this one only forwards the old address)
 MAX_COMMITS_PER_REPO = 15
 MAX_CHANGELOG = 40            # entries kept in the changelog
 BOTS = ("github-actions[bot]", "dependabot[bot]")

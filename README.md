@@ -42,7 +42,7 @@ Clicking a tile opens the real post in a popup (reels play there), with a link t
 
 ## One-time setup on GitHub (free, about 10 minutes)
 1. Sign in at github.com (or create a free account).
-2. Click **+** (top right) → **New repository**. Name it e.g. `noobjerry-site`, set it **Public**, then **Create repository**.
+2. Click **+** (top right) → **New repository**. Name it `<your-github-username>.github.io`, set it **Public**, then **Create repository**.
 3. On the new repo page, click **uploading an existing file**, and drag in **everything in this folder**,
    including the `.github` and `scripts` folders. Click **Commit changes**.
    - Hidden folders like `.github` may not show in your file manager: press **Ctrl+H** to show them.
@@ -52,7 +52,7 @@ Clicking a tile opens the real post in a popup (reels play there), with a link t
 5. Go to the **Actions** tab. If asked, click **I understand my workflows, go ahead and enable them**.
    Open *Update videos and publish site* → **Run workflow**.
 6. When it turns green (1–2 minutes), your site is live at
-   `https://<your-github-username>.github.io/noobjerry-site/`.
+   `https://<your-github-username>.github.io/`.
    The link is also shown in **Settings → Pages**.
 
 After that, any file you change on GitHub is published automatically within a couple of minutes.
