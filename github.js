@@ -5,14 +5,14 @@ window.GITHUB_DATA = {
   "url": "https://github.com/jerryl-creator",
   "projects": [
     {
-      "name": "noobjerry-site",
-      "url": "https://github.com/jerryl-creator/noobjerry-site",
+      "name": "jerryl-creator.github.io",
+      "url": "https://github.com/jerryl-creator/jerryl-creator.github.io",
       "description": "NoobJerry - videos and links",
       "language": "JavaScript",
       "stars": 0,
       "topics": [],
       "updated": "2026-12-27",
-      "homepage": "",
+      "homepage": "https://jerryl-creator.github.io/",
       "release": null
     },
     {
