@@ -5,6 +5,26 @@ window.GITHUB_DATA = {
   "url": "https://github.com/jerryl-creator",
   "projects": [
     {
+      "name": "nyanspect",
+      "url": "https://github.com/jerryl-creator/nyanspect",
+      "description": "Anime-styled hardware tester for keyboards (full layout + numpad), dead pixels and speakers. Rust + egui, Windows & Linux.",
+      "language": "Rust",
+      "stars": 1,
+      "topics": [
+        "anime",
+        "dead-pixel-test",
+        "desktop-app",
+        "egui"
+      ],
+      "updated": "2026-12-27",
+      "homepage": "",
+      "release": {
+        "tag": "v2.0.2",
+        "url": "https://github.com/jerryl-creator/nyanspect/releases/tag/v2.0.2",
+        "date": "2026-11-28"
+      }
+    },
+    {
       "name": "jerryl-creator.github.io",
       "url": "https://github.com/jerryl-creator/jerryl-creator.github.io",
       "description": "NoobJerry - videos and links",
@@ -34,29 +54,18 @@ window.GITHUB_DATA = {
         "url": "https://github.com/jerryl-creator/disksight/releases/tag/v0.12.0",
         "date": "2026-12-27"
       }
-    },
-    {
-      "name": "nyanspect",
-      "url": "https://github.com/jerryl-creator/nyanspect",
-      "description": "Anime-styled hardware tester for keyboards (full layout + numpad), dead pixels and speakers. Rust + egui, Windows & Linux.",
-      "language": "Rust",
-      "stars": 1,
-      "topics": [
-        "anime",
-        "dead-pixel-test",
-        "desktop-app",
-        "egui"
-      ],
-      "updated": "2026-12-25",
-      "homepage": "",
-      "release": {
-        "tag": "v2.0.2",
-        "url": "https://github.com/jerryl-creator/nyanspect/releases/tag/v2.0.2",
-        "date": "2026-11-28"
-      }
     }
   ],
   "changelog": [
+    {
+      "kind": "release",
+      "repo": "nyanspect",
+      "date": "2026-12-27T04:21:10",
+      "title": "Nyanspect v2.1.0-beta.1 (test version)",
+      "tag": "v2.1.0-beta.1",
+      "text": "On Windows, replace your old nyanspect.exe. On Linux, extract the archive and run ./install.sh. Your settings are kept.",
+      "url": "https://github.com/jerryl-creator/nyanspect/releases/tag/v2.1.0-beta.1"
+    },
     {
       "kind": "release",
       "repo": "disksight",
@@ -378,14 +387,6 @@ window.GITHUB_DATA = {
       "title": "GitHub Pages site in docs/ with sitemap.xml and robots.txt",
       "sha": "edb961b",
       "url": "https://github.com/jerryl-creator/nyanspect/commit/edb961b618596e0f9b1a86324be91e0a3f88bef8"
-    },
-    {
-      "kind": "commit",
-      "repo": "nyanspect",
-      "date": "2026-11-28T09:34:42",
-      "title": "Display: new Refresh rate & motion test",
-      "sha": "c6939ed",
-      "url": "https://github.com/jerryl-creator/nyanspect/commit/c6939eddb4db683b0b9addbfd4db638c805c17a4"
     }
   ]
 };
