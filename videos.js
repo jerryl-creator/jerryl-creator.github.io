@@ -3,6 +3,16 @@
 // (entries there win). To hide one, add its ID to hideVideos in content.js.
 window.AUTO_VIDEOS = [
   {
+    "title": "呢個 Pilot 冇睇 Map，佢話靠感覺 😭✈️ #Shorts #AllPassengersBuckleUp",
+    "date": "2026-12-29",
+    "tags": [
+      "gaming"
+    ],
+    "youtubeId": "rFU4GRimk1I",
+    "description": "「呢個唔係 runway 嚟㗎？！」「我靠感覺。」",
+    "short": true
+  },
+  {
     "title": "Battlefield 6 100% CPU Usage? Try This Fix #shorts",
     "date": "2026-12-25",
     "tags": [
