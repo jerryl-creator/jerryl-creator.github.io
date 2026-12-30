@@ -152,10 +152,12 @@ def main(site):
     if feat and '<section class="featured" id="featured" hidden></section>' in page:
         label = "★ featured" if setting != "latest" or feat.get("featured") else "★ latest upload"
         desc = f'<p>{esc(feat.get("description"))}</p>' if feat.get("description") else ""
+        yt = next((s.get("url") for s in socials if s.get("platform") == "youtube"), "") or ""
+        sub = (f'<a class="btn sub-btn" href="{esc(yt + ("&" if "?" in yt else "?") + "sub_confirmation=1")}" target="_blank" rel="noopener">Subscribe ↗</a>') if yt else ""
         page = page.replace('<section class="featured" id="featured" hidden></section>',
             f'<section class="featured" id="featured"><a class="feat-thumb" href="{esc(watch_url(feat))}" target="_blank" rel="noopener" aria-label="{esc(feat.get("title"))}">{thumb(feat, True)}</a>'
             f'<div><span class="label">{label}</span><h3>{esc(feat.get("title"))}</h3>{desc}'
-            f'<a class="btn" href="{esc(watch_url(feat))}" target="_blank" rel="noopener">Watch on YouTube</a></div></section>', 1)
+            f'<div class="feat-btns"><a class="btn btn-solid" href="{esc(watch_url(feat))}" target="_blank" rel="noopener">Watch on YouTube</a>{sub}</div></div></section>', 1)
 
     # "Start here" row
     by_id = {v.get("youtubeId"): v for v in videos}

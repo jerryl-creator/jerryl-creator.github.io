@@ -162,7 +162,11 @@
   <dialog id="player" class="player">
     <button class="close" id="player-close" aria-label="Close video">✕</button>
     <div class="player-frame" id="player-frame"></div>
-    <div class="player-foot"><h3 id="player-title"></h3><a id="player-link" class="player-link" target="_blank" rel="noopener" hidden></a></div>
+    <div class="player-foot"><h3 id="player-title" tabindex="-1"></h3><a id="player-link" class="player-link" target="_blank" rel="noopener" hidden></a></div>
+    <div class="next" id="player-next" role="group" aria-labelledby="next-label" hidden>
+      <p class="next-label" id="next-label">Up next</p>
+      <div class="next-row" id="next-row"></div>
+    </div>
   </dialog>
 
   <script src="content.js"></script>

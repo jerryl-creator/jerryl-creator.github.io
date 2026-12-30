@@ -93,12 +93,15 @@
   const featSetting = String(S.featured || "latest").trim();
   const pinned = featSetting !== "latest" ? videos.find((v) => v.youtubeId === featSetting) : null;
   const feat = pinned || videos.find((v) => v.featured) || videos.find((v) => !v.short);
+  // "Subscribe" opens YouTube's own "subscribe?" pop-up on your channel.
+  const ytLink = (socials.find((s) => s.platform === "youtube") || {}).url || "";
+  const subUrl = ytLink && ytLink + (ytLink.includes("?") ? "&" : "?") + "sub_confirmation=1";
   if (feat) {
     const f = $("featured");
     f.hidden = false;
     f.innerHTML = `<div role="button" tabindex="0" data-i="${videos.indexOf(feat)}" class="feat-thumb" aria-label="Play: ${esc(feat.title)}">${thumb(feat, true)}</div>
       <div><span class="label">${feat === pinned || feat.featured ? "★ featured" : "★ latest upload"}</span><h3>${esc(feat.title)}</h3>${feat.description ? `<p>${esc(feat.description)}</p>` : `<p>${fmtDate(feat.date)}${(feat.tags || []).length ? " · " + (feat.tags || []).map(nice).map(esc).join(" · ") : ""}</p>`}
-      <button class="btn" data-i="${videos.indexOf(feat)}">${PLAY.replace('<svg', '<svg width="14" height="14"')} Watch now</button></div>`;
+      <div class="feat-btns"><button class="btn btn-solid" data-i="${videos.indexOf(feat)}">${PLAY.replace('<svg', '<svg width="14" height="14"')} Watch now</button>${subUrl ? `<a class="btn sub-btn" href="${esc(subUrl)}" target="_blank" rel="noopener">Subscribe ↗</a>` : ""}</div></div>`;
   }
 
   // "Start here": up to three videos picked in content.js, shown as a strip of manga panels.
@@ -484,6 +487,9 @@
       if (gh) track(`github/${gh.dataset.gh}`, "GitHub: " + gh.dataset.gh);
       const g = e.target.closest("[data-ig]");
       if (g) { const p = posts[+g.dataset.ig]; if (p) track(`instagram/${p.code}`, "Instagram " + p.type); }
+      const n = e.target.closest("[data-next]");
+      if (n) { const x = videos[+n.dataset.next]; if (x) track(`next/${x.youtubeId}`, "Up next: " + x.title); }
+      if (e.target.closest(".sub-btn")) track("subscribe", "Subscribe button");
       const l = e.target.closest(".social-btn, .link-item");
       if (l) track(`link/${l.hostname}`, "Link: " + (l.getAttribute("aria-label") || l.querySelector("strong")?.textContent || l.hostname));
       const t = e.target.closest("[data-tab]");
@@ -550,6 +556,25 @@
 
   // ---- player ----
   const dlg = $("player");
+  // "Up next": three videos like this one. Same tag first, starting with the one published just before it.
+  const upNext = (v) => {
+    const at = longVideos.indexOf(v);
+    const rest = longVideos.slice(at + 1).concat(longVideos.slice(0, at)).filter((x) => x.youtubeId);
+    const same = rest.filter((x) => (x.tags || []).some((t) => (v.tags || []).includes(t)));
+    return [...same, ...rest.filter((x) => !same.includes(x))].slice(0, 3);
+  };
+  const paintNext = (v) => {
+    const list = v && !v.short ? upNext(v) : []; // tall players (Shorts, Instagram) have no room for it
+    $("player-next").hidden = !list.length;
+    $("next-row").innerHTML = list.map((x) =>
+      `<button class="nx" data-next="${videos.indexOf(x)}"><img src="https://i.ytimg.com/vi_webp/${encodeURIComponent(x.youtubeId)}/mqdefault.webp" alt="" width="320" height="180" data-fallback="https://i.ytimg.com/vi/${encodeURIComponent(x.youtubeId)}/mqdefault.jpg"><span>${esc(x.title)}</span></button>`).join("");
+  };
+  $("next-row").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-next]");
+    if (!b || closing) return;
+    open(videos[+b.dataset.next]);
+    $("player-title").focus({ preventScroll: true }); // the button is gone, so keep the keyboard inside the player
+  });
   const open = (v) => {
     if (v.url && !v.youtubeId) { window.open(v.url, "_blank", "noopener"); return; }
     dlg.classList.remove("ig-mode");
@@ -559,11 +584,13 @@
     $("player-frame").innerHTML = v.youtubeId
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title)}"></iframe>`
       : `<p class="ph-msg">No video linked yet.<br>Add a <code>youtubeId</code> for this video in <code>content.js</code>.</p>`;
-    dlg.showModal();
+    paintNext(v);
+    if (!dlg.open) dlg.showModal();
   };
   const openIg = (p) => {
     dlg.classList.remove("short-mode");
     dlg.classList.add("ig-mode");
+    paintNext(null);
     $("player-title").textContent = p.caption || (p.type === "reel" ? "Reel" : "Photo") + " · " + fmtDate(p.date);
     const link = $("player-link");
     link.href = igUrl(p); link.textContent = "Open on Instagram ↗"; link.hidden = false;
