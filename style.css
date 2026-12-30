@@ -45,7 +45,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; scrollbar-gutter: stable; }
+html { scroll-padding-top: 84px; /* keeps things clear of the sticky header */ scroll-behavior: smooth; overflow-x: clip; scrollbar-gutter: stable; }
 html:has(dialog[open]) { overflow: hidden; } /* the page stays put behind an open video */
 body {
   margin: 0;
@@ -221,7 +221,7 @@ h2 { font-family: var(--mono); font-size: 24px; margin: 0; }
   overflow: hidden; cursor: pointer; text-align: left; color: inherit; font: inherit; padding: 0;
   transition: transform .2s, border-color .2s, box-shadow .2s;
 }
-.card:focus-visible { outline: none; }
+.card:focus-visible { outline: 3px solid transparent; } /* (shows in Windows high-contrast mode) */
 @media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--glow); } }
 .card-body { padding: 14px 16px 18px; }
 .card h3 { font-size: 17px; margin: 0 0 6px; line-height: 1.3; }
@@ -307,7 +307,7 @@ h2 { font-family: var(--mono); font-size: 24px; margin: 0; }
 .gh-entry-body code { margin-left: 8px; font: 12px var(--mono); color: var(--muted); }
 .gh-log-foot { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 8px; }
 .gh-log-foot .load-more { margin-top: 12px; }
-.gh-all { font: 13px var(--mono); color: var(--muted); }
+.gh-all { padding: 8px 0; font: 13px var(--mono); color: var(--muted); }
 @media (hover: hover) and (pointer: fine) { .gh-all:hover { color: var(--accent); } }
 
 /* my setup */
@@ -535,7 +535,7 @@ h2 .jp { font-size: 11px; letter-spacing: .3em; color: var(--muted); text-shadow
     font-size: 14px; overflow-wrap: anywhere;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
   }
-  .card .meta { font-size: 11px; gap: 6px; }
+  .card .meta { font-size: 12px; gap: 6px; }
   .section-head { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -632,7 +632,7 @@ h1 { font-size: clamp(30px, 14cqi, 76px); } /* sized to the panel, so the name a
 /* headings sit in ink caption boxes */
 h2 { padding: 7px 16px 9px; background: var(--frame); color: var(--bg); text-shadow: none; }
 h2 .jp { color: inherit; }
-#content, #setup { scroll-margin-top: 50px; }
+#content, #setup { scroll-margin-top: -34px; }
 
 /* frames and square corners everywhere else */
 .nav { border-bottom: 3px solid var(--frame); }
@@ -676,7 +676,7 @@ h2 .jp { color: inherit; }
 .search:focus-within + .video-count { color: var(--text); }
 .video-tools:focus-within ~ .video-grid.top-hit .card:first-child { border-color: var(--frame); box-shadow: 0 0 0 3px var(--frame); }
 .card:focus-visible { border-color: var(--frame); box-shadow: 0 0 0 3px var(--frame); }
-.card { scroll-margin: 90px 0 24px; }
+.card { scroll-margin: 6px 0 24px; }
 
 /* player: quick fade in and out */
 /* (transitions, so closing it half-way carries on from where it is instead of jumping) */
@@ -785,7 +785,7 @@ h2 .jp { color: inherit; }
   .st .st-in, .st:first-child .st-in, .st:last-child .st-in { clip-path: none; background: var(--card); display: flex; }
   .st-pic { position: relative; inset: auto; flex: none; width: 42%; clip-path: polygon(0 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%); }
   .st-text { position: static; flex: 1; min-width: 0; padding: 8px 12px 8px 4px; justify-content: center; background: none; }
-  .st-label { background: var(--frame); color: var(--bg); font-size: 11px; }
+  .st-label { background: var(--frame); color: var(--bg); }
   .st strong { font-size: 14px; -webkit-line-clamp: 3; }
   .st:focus-visible .st-label { outline-color: var(--frame); }
 }
@@ -797,3 +797,8 @@ h2 .jp { color: inherit; }
 .lost h1 { white-space: nowrap; font-size: min(36cqi, 190px); line-height: 1; margin: 0 0 14px; }
 .lost .tagline { margin-bottom: 24px; }
 .lost-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+
+/* first Tab press on the page: a shortcut past the top part */
+.skip { position: fixed; z-index: 20; left: 16px; top: -80px; padding: 10px 16px; background: var(--frame); color: var(--bg); font: 600 14px var(--mono); }
+.skip:focus { top: 14px; }
+.empty .btn { margin-left: 8px; }

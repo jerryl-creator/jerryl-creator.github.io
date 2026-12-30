@@ -153,7 +153,7 @@
     const grid = $("video-grid");
     grid.classList.toggle("shorts-mode", active === "shorts");
     grid.innerHTML = visible.length ? visible.map(cardHTML).join("")
-      : `<p class="empty">${words.length ? `No videos match “${esc(query.trim())}”.` : "No videos with this tag yet."}</p>`;
+      : `<p class="empty">${words.length ? `No videos match “${esc(query.trim())}”. <button class="btn btn-small" id="clear-search" type="button">Clear search</button>` : "No videos with this tag yet."}</p>`;
     $("video-count").textContent = words.length ? `${currentList.length} result${currentList.length === 1 ? "" : "s"}` : "";
     paintMore(words);
   };
@@ -172,6 +172,7 @@
     active = b.dataset.tag;
     shown = pageSize();
     renderFilters(); renderGrid();
+    filters.querySelector(".active").focus({ preventScroll: true }); // the buttons were redrawn: keep the keyboard's place
   });
   search.addEventListener("input", () => { query = search.value; shown = pageSize(); renderGrid(); });
   // Press "/" anywhere to jump to the search box (like YouTube); Esc clears it.
@@ -196,6 +197,7 @@
   };
   const clearSearch = () => { search.value = ""; query = ""; shown = pageSize(); renderGrid(); paintKey(); };
   search.addEventListener("input", paintKey);
+  videoGrid.addEventListener("click", (e) => { if (e.target.id === "clear-search") { clearSearch(); search.focus(); } });
   search.addEventListener("keydown", (e) => {
     if (e.isComposing) return;
     const first = videoGrid.querySelector(".card");
@@ -284,6 +286,12 @@
     syncHash();
   });
   tabsEl.addEventListener("keydown", (e) => {
+    if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      selectTab(TABS[e.key === "Home" ? 0 : TABS.length - 1], true);
+      syncHash();
+      return;
+    }
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     const i = TABS.indexOf(currentTab) + (e.key === "ArrowRight" ? 1 : -1);
     selectTab(TABS[(i + TABS.length) % TABS.length], true);
@@ -340,7 +348,7 @@
   if (hasGitHub) {
     const REPO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v16H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5"/></svg>';
     const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
-    const thisSite = location.pathname.split("/").filter(Boolean)[0] || "";
+    const thisSite = GH.projects.some((p) => p.name === location.hostname) ? location.hostname : `${GH.user}.github.io`;
     $("gh-head").innerHTML = `${ICONS.github}<div><strong>@${esc(GH.user)}</strong>
         <span>Projects I build and what changed lately</span></div>
         <a class="btn" href="${esc(GH.url)}" target="_blank" rel="noopener" data-gh="profile">Follow ↗</a>`;
@@ -356,8 +364,8 @@
         <div class="gh-project-foot">
           <span class="meta">${p.language ? `<span class="gh-lang"></span>${esc(p.language)}` : ""}${p.stars ? `<span>${STAR}${p.stars}</span>` : ""}<span>Updated ${fmtDate(p.updated)}</span></span>
           <span class="gh-actions">
-            ${p.release ? `<a class="btn btn-small btn-solid" href="${esc(p.release.url)}" target="_blank" rel="noopener" data-gh="${esc(p.name)}-download">Download ↓</a>` : ""}
-            <a class="btn btn-small" href="${esc(p.url)}" target="_blank" rel="noopener" data-gh="${esc(p.name)}">Code ↗</a>
+            ${p.release ? `<a class="btn btn-small btn-solid" href="${esc(p.release.url)}" target="_blank" rel="noopener" data-gh="${esc(p.name)}-download" aria-label="Download ${esc(p.name)}">Download ↓</a>` : ""}
+            <a class="btn btn-small" href="${esc(p.url)}" target="_blank" rel="noopener" data-gh="${esc(p.name)}" aria-label="Code for ${esc(p.name)}">Code ↗</a>
           </span>
         </div>
       </article>`).join("");
@@ -394,6 +402,7 @@
       const from = logShown;
       logShown += LOG_PAGE;
       $("gh-log").insertAdjacentHTML("beforeend", log.slice(from, logShown).map(entryHTML).join(""));
+      $("gh-log").children[from]?.querySelector("a").focus({ preventScroll: true });
       paintLog();
     });
   }
