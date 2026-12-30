@@ -5,6 +5,17 @@ window.GITHUB_DATA = {
   "url": "https://github.com/jerryl-creator",
   "projects": [
     {
+      "name": "jerryl-creator.github.io",
+      "url": "https://github.com/jerryl-creator/jerryl-creator.github.io",
+      "description": "NoobJerry - videos and links",
+      "language": "JavaScript",
+      "stars": 0,
+      "topics": [],
+      "updated": "2026-12-30",
+      "homepage": "https://jerryl-creator.github.io/",
+      "release": null
+    },
+    {
       "name": "nyanspect",
       "url": "https://github.com/jerryl-creator/nyanspect",
       "description": "Anime-styled hardware tester for keyboards (full layout + numpad), dead pixels and speakers. Rust + egui, Windows & Linux.",
@@ -23,17 +34,6 @@ window.GITHUB_DATA = {
         "url": "https://github.com/jerryl-creator/nyanspect/releases/tag/v2.0.2",
         "date": "2026-11-28"
       }
-    },
-    {
-      "name": "jerryl-creator.github.io",
-      "url": "https://github.com/jerryl-creator/jerryl-creator.github.io",
-      "description": "NoobJerry - videos and links",
-      "language": "JavaScript",
-      "stars": 0,
-      "topics": [],
-      "updated": "2026-12-27",
-      "homepage": "https://jerryl-creator.github.io/",
-      "release": null
     },
     {
       "name": "disksight",
